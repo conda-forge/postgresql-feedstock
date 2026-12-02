@@ -1,6 +1,6 @@
 {% set version = "19.0" %}
 {% set pqver = '.'.join(("5", version.split('.')[0])) %}
-{% set llvm_version = "21" %}
+{% set llvm_version = "22" %}
 
 package:
   name: postgresql-split
