@@ -157,16 +157,11 @@ outputs:
         - m2-bison             # [win]
         - m2-diffutils         # [win]
         - m2-flex              # [win]
-        - icu
         - clang {{ llvm_version }}.*       # [unix]
         - llvmdev {{ llvm_version }}.*     # [unix]
         - llvm-tools {{ llvm_version }}.*  # [unix]
       host:
         # these are here for sake of run_exports taking effect
-        - icu
-        - liburing            # [linux]
-        - libxml2-devel
-        - libxslt
         - krb5
         - openldap            # [not win]
         - openssl
@@ -174,13 +169,9 @@ outputs:
         - zlib
         - zstd
         - readline            # [not win]
-        - tzcode              # [not win]
-        - tzdata              # [not win]
         - {{ pin_subpackage('libpq', exact=True) }}
       run:
         - {{ pin_subpackage('libpq', exact=True) }}
-        - tzcode              # [not win]
-        - tzdata              # [not win]
     test:
       commands:
         - test ! -e $PREFIX/bin/postgres                                                                                                                        # [unix]
@@ -299,18 +290,14 @@ outputs:
         - m2-bison               # [win]
         - m2-diffutils           # [win]
         - m2-flex                # [win]
-        - icu
         - clang {{ llvm_version }}.*       # [unix]
         - llvmdev {{ llvm_version }}.*     # [unix]
         - llvm-tools {{ llvm_version }}.*  # [unix]
       host:
         # these are here for sake of run_exports taking effect
-        - icu
         - krb5
         - openldap               # [not win]
         - openssl
-        - tzcode                 # [not win]
-        - tzdata                 # [not win]
     script: install_runtime.sh  # [unix]
     script: install_runtime.bat  # [win]
     test:
