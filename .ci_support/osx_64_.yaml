@@ -17,7 +17,7 @@ cxx_compiler:
 cxx_compiler_version:
 - '20.1'
 icu:
-- '78'
+- '79'
 krb5:
 - '1.22'
 libpq:
@@ -58,4 +58,4 @@ zip_keys:
 zlib:
 - '1'
 zstd:
-- '1.5'
+- '1.6'
